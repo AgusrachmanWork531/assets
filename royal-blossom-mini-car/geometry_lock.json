@@ -1,0 +1,77 @@
+{
+  "asset_id": "vehicle_royal_blossom_001",
+  "revision": "B01-R002-candidate",
+  "units": "target Roblox studs; 1 authoring unit per stud, calibrate import",
+  "axes": {
+    "blender": {
+      "right": "+X",
+      "front": "+Y",
+      "up": "+Z"
+    },
+    "roblox": {
+      "right": "+X",
+      "front": "-Z",
+      "up": "+Y"
+    },
+    "mapping": "(x,y,z) -> (x,z,-y)",
+    "origin": [
+      0,
+      0,
+      0
+    ]
+  },
+  "dimensions": {
+    "length": 11,
+    "width": 6,
+    "height": 6,
+    "ornament_max_height": 6.8,
+    "wheelbase": 6.6,
+    "track": 4.6,
+    "wheel_diameter": 2.3,
+    "tire_width": 0.9,
+    "ground_clearance": 0.65
+  },
+  "wheel_centers": {
+    "FL": [
+      -2.3,
+      3.3,
+      1.15
+    ],
+    "FR": [
+      2.3,
+      3.3,
+      1.15
+    ],
+    "RL": [
+      -2.3,
+      -3.3,
+      1.15
+    ],
+    "RR": [
+      2.3,
+      -3.3,
+      1.15
+    ]
+  },
+  "materials": {
+    "ivory": "#F5E5D5",
+    "rose": "#E9A0B0",
+    "gold": "#D6AD60",
+    "glass": "#674C5D",
+    "rubber": "#29272D"
+  },
+  "capacity": 2,
+  "side_doors": 2,
+  "triangle_budget": {
+    "LOD0": 9500,
+    "max": 10000,
+    "LOD1": 4500,
+    "LOD2": 1500
+  },
+  "tolerances": {
+    "overall": 0.05,
+    "wheel": 0.02,
+    "pivot": 0.01
+  },
+  "status": "candidate; avatar and runtime calibration not tested"
+}

@@ -1,0 +1,383 @@
+{
+  "asset_id": "vehicle_royal_blossom_001",
+  "coordinate_revision": "B01-R002-candidate",
+  "rig_type": "rigid mechanical; Blender preview and Roblox physics separate",
+  "root": {
+    "name": "CTRL_Root",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "parent": null
+  },
+  "chassis": {
+    "name": "DEF_Chassis",
+    "parent": "CTRL_Root",
+    "pivot": [
+      0,
+      0,
+      0
+    ]
+  },
+  "wheels": [
+    {
+      "id": "FL",
+      "pivot": [
+        -2.3,
+        3.3,
+        1.15
+      ],
+      "suspension": {
+        "name": "Suspension_FL",
+        "parent": "DEF_Chassis",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "range": [
+          -0.25,
+          0.25
+        ]
+      },
+      "steering": {
+        "name": "Steer_FL",
+        "parent": "Suspension_FL",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "degrees": [
+          -32,
+          32
+        ]
+      },
+      "spin": {
+        "name": "Wheel_FL",
+        "parent": "Steer_FL",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "degrees": "continuous"
+      },
+      "roblox": {
+        "suspension": "vertical PrismaticConstraint + SpringConstraint between chassis and slider",
+        "steering": "HingeConstraint Servo between slider and knuckle",
+        "spin": "HingeConstraint between knuckle/slider and wheel; rear motor, front free",
+        "collision": "separate wheel collider; visual mesh welded to wheel body"
+      }
+    },
+    {
+      "id": "FR",
+      "pivot": [
+        2.3,
+        3.3,
+        1.15
+      ],
+      "suspension": {
+        "name": "Suspension_FR",
+        "parent": "DEF_Chassis",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "range": [
+          -0.25,
+          0.25
+        ]
+      },
+      "steering": {
+        "name": "Steer_FR",
+        "parent": "Suspension_FR",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "degrees": [
+          -32,
+          32
+        ]
+      },
+      "spin": {
+        "name": "Wheel_FR",
+        "parent": "Steer_FR",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "degrees": "continuous"
+      },
+      "roblox": {
+        "suspension": "vertical PrismaticConstraint + SpringConstraint between chassis and slider",
+        "steering": "HingeConstraint Servo between slider and knuckle",
+        "spin": "HingeConstraint between knuckle/slider and wheel; rear motor, front free",
+        "collision": "separate wheel collider; visual mesh welded to wheel body"
+      }
+    },
+    {
+      "id": "RL",
+      "pivot": [
+        -2.3,
+        -3.3,
+        1.15
+      ],
+      "suspension": {
+        "name": "Suspension_RL",
+        "parent": "DEF_Chassis",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "range": [
+          -0.25,
+          0.25
+        ]
+      },
+      "steering": null,
+      "spin": {
+        "name": "Wheel_RL",
+        "parent": "Suspension_RL",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "degrees": "continuous"
+      },
+      "roblox": {
+        "suspension": "vertical PrismaticConstraint + SpringConstraint between chassis and slider",
+        "steering": null,
+        "spin": "HingeConstraint between knuckle/slider and wheel; rear motor, front free",
+        "collision": "separate wheel collider; visual mesh welded to wheel body"
+      }
+    },
+    {
+      "id": "RR",
+      "pivot": [
+        2.3,
+        -3.3,
+        1.15
+      ],
+      "suspension": {
+        "name": "Suspension_RR",
+        "parent": "DEF_Chassis",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "range": [
+          -0.25,
+          0.25
+        ]
+      },
+      "steering": null,
+      "spin": {
+        "name": "Wheel_RR",
+        "parent": "Suspension_RR",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "degrees": "continuous"
+      },
+      "roblox": {
+        "suspension": "vertical PrismaticConstraint + SpringConstraint between chassis and slider",
+        "steering": null,
+        "spin": "HingeConstraint between knuckle/slider and wheel; rear motor, front free",
+        "collision": "separate wheel collider; visual mesh welded to wheel body"
+      }
+    }
+  ],
+  "moving_parts": [
+    {
+      "name": "Door_L",
+      "parent": "DEF_Chassis",
+      "pivot": [
+        -2.65,
+        1.55,
+        2.75
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "degrees": [
+        0,
+        65
+      ],
+      "status": "provisional; adjust to panel seams and validate actual opening direction"
+    },
+    {
+      "name": "Door_R",
+      "parent": "DEF_Chassis",
+      "pivot": [
+        2.65,
+        1.55,
+        2.75
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "degrees": [
+        0,
+        65
+      ],
+      "status": "provisional; adjust to panel seams and validate actual opening direction"
+    },
+    {
+      "name": "Hood",
+      "parent": "DEF_Chassis",
+      "pivot": [
+        0,
+        2,
+        3
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "degrees": [
+        0,
+        55
+      ],
+      "status": "provisional; adjust to panel seams and validate actual opening direction"
+    },
+    {
+      "name": "Trunk",
+      "parent": "DEF_Chassis",
+      "pivot": [
+        0,
+        -3.45,
+        5.45
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "degrees": [
+        0,
+        70
+      ],
+      "status": "provisional; adjust to panel seams and validate actual opening direction"
+    },
+    {
+      "name": "Steering_Wheel",
+      "parent": "DEF_Chassis",
+      "pivot": [
+        -1.15,
+        1.25,
+        3.5
+      ],
+      "axis": [
+        0,
+        0.8,
+        0.6
+      ],
+      "degrees": [
+        -180,
+        180
+      ],
+      "status": "provisional; adjust to panel seams and validate actual opening direction"
+    },
+    {
+      "name": "Ornament",
+      "parent": "DEF_Chassis",
+      "pivot": [
+        0,
+        0,
+        6
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "status": "provisional; adjust to panel seams and validate actual opening direction"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "ATT_DriverSeat",
+      "position": [
+        -1.15,
+        -0.15,
+        2.05
+      ],
+      "status": "provisional; verify with R15 avatars"
+    },
+    {
+      "name": "ATT_PassengerSeat",
+      "position": [
+        1.15,
+        -0.15,
+        2.05
+      ],
+      "status": "provisional; verify with R15 avatars"
+    },
+    {
+      "name": "ATT_DriverExit",
+      "position": [
+        -3.8,
+        0,
+        0
+      ],
+      "status": "provisional; verify with R15 avatars"
+    },
+    {
+      "name": "ATT_PassengerExit",
+      "position": [
+        3.8,
+        0,
+        0
+      ],
+      "status": "provisional; verify with R15 avatars"
+    },
+    {
+      "name": "ATT_Camera",
+      "position": [
+        0,
+        -7,
+        7.5
+      ],
+      "status": "provisional; verify with R15 avatars"
+    },
+    {
+      "name": "ATT_PackageStorage",
+      "position": [
+        0,
+        -3.1,
+        2.4
+      ],
+      "status": "provisional; verify with R15 avatars"
+    }
+  ],
+  "animation_tests": [
+    "wheel spin 360 each",
+    "steer ±32",
+    "suspension ±0.25",
+    "doors 0–65",
+    "hood 0–55",
+    "trunk 0–70",
+    "steering wheel ±180"
+  ],
+  "note": "Blender object-local axes or bone roll must be explicitly aligned. Roblox hinge attachments use local X axis; transform to calibrated world direction. Avoid double-driving rigid parts."
+}
