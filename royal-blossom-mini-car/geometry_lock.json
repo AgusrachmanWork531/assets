@@ -1,6 +1,6 @@
 {
   "asset_id": "vehicle_royal_blossom_001",
-  "revision": "B01-R003-candidate",
+  "revision": "B01-R004-candidate",
   "units": "target Roblox studs; 1 authoring unit per stud, calibrate import",
   "axes": {
     "blender": {
@@ -30,7 +30,9 @@
     "ground_clearance": 0.65,
     "body_height": 6,
     "overall_max_height": 6.8,
-    "measurement_pose": "neutral steering, nominal ride, all panels closed; body includes wheels, mirrors and fixed trim, excludes detachable ornaments; overall includes installed ornaments"
+    "measurement_pose": "neutral steering, nominal ride, all panels closed; body includes wheels, mirrors and fixed trim, excludes detachable ornaments; overall includes installed ornaments",
+    "height": 6,
+    "ornament_max_height": 6.8
   },
   "wheel_centers": {
     "FL": [
@@ -74,7 +76,7 @@
     "wheel": 0.02,
     "pivot": 0.01
   },
-  "status": "candidate R003; numerical specification only, not Blender/Studio tested",
+  "status": "candidate R004; specification preflight only, not Blender/Studio tested",
   "interior": {
     "outer_cabin": {
       "x": [
@@ -201,23 +203,23 @@
       "hinge_line": [
         [
           -1.8,
-          2,
+          2.185,
           3
         ],
         [
           1.8,
-          2,
+          2.185,
           3
         ]
       ],
       "outline_xy": [
         [
           -1.8,
-          2
+          2.185
         ],
         [
           1.8,
-          2
+          2.185
         ],
         [
           2.1,
@@ -274,9 +276,73 @@
       ],
       "width_top": 3.3,
       "width_bottom": 3.7,
-      "note": "rear hatch across X; use left/right mirrored edge curves; glass moves with hatch"
+      "note": "rear hatch across X; use left/right mirrored edge curves; glass moves with hatch",
+      "roof_seam_ref": "#/panels/roof/rear_fixed_edge_line"
     },
-    "status": "candidate manufacturing datums; no arbitrary pivot adjustment; clearance failures require revision"
+    "status": "candidate manufacturing datums; no arbitrary pivot adjustment; clearance failures require revision",
+    "cowl": {
+      "windshield_base_y": 2.15,
+      "cabin_front_boundary_y": 2.15,
+      "fixed_cowl_front_edge_y": 2.15,
+      "hood_rear_edge_y": 2.185,
+      "minimum_closed_gap": 0.035,
+      "windshield_base_line": [
+        [
+          -1.8,
+          2.15,
+          3
+        ],
+        [
+          1.8,
+          2.15,
+          3
+        ]
+      ],
+      "rule": "Hood finished solid including thickness/bevel must remain Y >= 2.185 when closed; cowl/cabin fixed front boundary Y <= 2.15 in hood interface zone. Offset surfaces inward, not into gap. Axis and rear edge share Y; sweep tested separately."
+    },
+    "roof": {
+      "rear_fixed_edge_line": [
+        [
+          -1.65,
+          -2.715,
+          5.45
+        ],
+        [
+          1.65,
+          -2.715,
+          5.45
+        ]
+      ],
+      "rear_hatch_seam_line": [
+        [
+          -1.65,
+          -2.75,
+          5.45
+        ],
+        [
+          1.65,
+          -2.75,
+          5.45
+        ]
+      ],
+      "front_windshield_top_line": [
+        [
+          -1.65,
+          0.95,
+          5.45
+        ],
+        [
+          1.65,
+          0.95,
+          5.45
+        ]
+      ],
+      "center_top_z": 6,
+      "center_underside_z": 5.7,
+      "side_head_zone_min_underside_z": 5.5,
+      "minimum_closed_rear_gap": 0.035,
+      "rule": "Rear roof edge is fixed; hatch top edge/hinge lies 0.035 studs rearward. Roof skin in seam zone stays Y >= -2.715, hatch skin Y <= -2.75 when closed. Finished thickness/bevel must preserve gap; actual swept collision is separate."
+    }
   },
   "mirrors": {
     "housing_centers": [
@@ -305,21 +371,21 @@
     "outer_x": 3
   },
   "ornaments": {
-    "default_visual_variant": "decorated; crown and bow included in hero/LOD0, detachable",
+    "default_visual_variant": "decorated; rack, crown, bow and heart caps included in hero/LOD0; rack, crown and bow detachable",
     "crown": {
       "center": [
         0,
-        -0.25,
-        6.3
+        -0.1,
+        6.42
       ],
       "size": [
         1.1,
         0.7,
-        0.8
+        0.56
       ],
       "top_z": 6.7,
-      "parent": "DEF_Chassis",
-      "description": "gold open crown with pink heart jewel and rounded tips, no sharp points; base follows roof"
+      "parent": "Roof_Rack",
+      "description": "gold open crown with pink heart jewel, rounded tips; base at rack top Z=6.14, use pedestal contacting crossbars; no roof penetration"
     },
     "bow": {
       "center": [
@@ -335,13 +401,60 @@
       "parent": "Hood",
       "description": "rose ribbon two rounded loops, knot and short tails"
     },
-    "heart_caps": "pink heart in gold wheel centers"
+    "heart_caps": "pink heart in gold wheel centers",
+    "roof_rack": {
+      "name": "Roof_Rack",
+      "parent": "DEF_Chassis",
+      "center": [
+        0,
+        -0.1,
+        6.04
+      ],
+      "size": [
+        2.4,
+        1.7,
+        0.2
+      ],
+      "bottom_z": 5.94,
+      "top_z": 6.14,
+      "rail_radius": 0.055,
+      "rail_x": [
+        -1.03,
+        1.03
+      ],
+      "crossbar_y": [
+        -0.65,
+        0.45
+      ],
+      "crossbar_top_z": 6.14,
+      "crown_mount": [
+        0,
+        -0.1,
+        6.14
+      ],
+      "mount_note": "four short feet conform to actual roof surface at rail/crossbar intersections; keep entire rack within locked envelope; verify contact and hatch sweep. Rack rear limit Y=-.95.",
+      "crown_support": {
+        "center": [
+          0,
+          -0.1,
+          6.1
+        ],
+        "size": [
+          1.12,
+          1.22,
+          0.08
+        ],
+        "top_z": 6.14,
+        "note": "central gold platform spans both crossbars; part of detachable rack"
+      }
+    }
   },
   "qa": {
     "body_height": {
       "target": 6,
       "tolerance": 0.05,
       "exclude": [
+        "Roof_Rack",
         "Crown_Ornament",
         "Ribbon_Hood",
         "other detachable ornament"
@@ -362,8 +475,82 @@
     "clearance": {
       "target": 0.65,
       "tolerance": 0.05,
-      "exclude": "wheels and guides; measure lowest closed-pose non-wheel runtime collider or fixed exterior geometry, whichever is lower"
+      "exclude": "wheels and guides; measure lowest closed-pose non-wheel runtime collider or fixed exterior geometry, whichever is lower",
+      "note": "Measure visual exterior and collision proxies separately; exclude wheel/guide descendants; do not skip missing geometry."
     },
-    "mechanical_sweep": "separate from static envelope; sample combined steering/suspension and panels; no unintended contact"
+    "mechanical_sweep": "separate from static envelope; sample combined steering/suspension and panels; no unintended contact",
+    "measurement_sets": {
+      "body": "all fixed and standard moving mesh parts in closed neutral pose including heart wheel caps; exclude named detachable decoration assemblies and all their descendants",
+      "decorated": "body plus Roof_Rack, Crown_Ornament, Ribbon_Hood; assert required names exist before measuring",
+      "decorated_required": [
+        "Roof_Rack",
+        "Crown_Ornament",
+        "Ribbon_Hood",
+        "Heart_WheelCaps"
+      ]
+    },
+    "panel_gap": {
+      "target": 0.035,
+      "tolerance": 0.005,
+      "scope": "closed cowl/hood and roof/hatch seam plus door perimeter; finished mesh, not just datum",
+      "dynamic": "sweep actual meshes including ornaments and mirrors, exclude only intended hinge/mount contacts"
+    },
+    "spring_note": "Rig baseline uses equal nominal sprung corner loads for initial values only; real weight distribution measured in Studio."
+  },
+  "schema_version": "1.1.0",
+  "compatibility": {
+    "legacy_dimension_aliases": {
+      "height": "body_height",
+      "ornament_max_height": "overall_max_height"
+    },
+    "policy": "Aliases MUST equal canonical fields. Require both and fail on missing/mismatch. R002 dimension readers remain compatible; R003 rig mass consumers must migrate to explicit axle-specific fields; fail on unsupported schema major/minor."
+  },
+  "visual_features": {
+    "reference_priority": [
+      "geometry_lock.json + rig.json (numeric and feature authority)",
+      "dimensional-envelope.svg (metric guides only)",
+      "concept/hero-preview.jpg and full concept art (style only)",
+      "legacy visual-guide.svg and rig-guide.svg (nonmetric)"
+    ],
+    "grille": {
+      "name": "Grille",
+      "parent": "DEF_Chassis",
+      "center": [
+        0,
+        5.22,
+        2.04
+      ],
+      "size": [
+        2.1,
+        0.28,
+        0.92
+      ],
+      "shape": "rounded horizontal oval, dark recessed backing, champagne gold perimeter and three horizontal gold slats, central pink heart emblem with gold rim",
+      "slat_count": 3,
+      "slat_thickness": 0.065,
+      "slat_vertical_centers": [
+        1.82,
+        2.04,
+        2.26
+      ],
+      "emblem_size": [
+        0.36,
+        0.14,
+        0.35
+      ],
+      "note": "front surface Y <= 5.5; slats clipped to oval; bake slats in LOD1/2"
+    },
+    "decorated_required": [
+      "Roof_Rack",
+      "Crown_Ornament",
+      "Ribbon_Hood",
+      "Heart_WheelCaps"
+    ],
+    "undecorated_excludes": [
+      "Roof_Rack",
+      "Crown_Ornament",
+      "Ribbon_Hood"
+    ],
+    "concept_policy": "Rack and grille slats are intentional features. Other image discrepancies are non-authoritative; two doors and dimensions remain locked."
   }
 }

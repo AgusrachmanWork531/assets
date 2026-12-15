@@ -1,6 +1,6 @@
 {
   "asset_id": "vehicle_royal_blossom_001",
-  "coordinate_revision": "B01-R003-candidate",
+  "coordinate_revision": "B01-R004-candidate",
   "rig_type": "rigid mechanical; Blender preview and Roblox physics separate",
   "root": {
     "name": "CTRL_Root",
@@ -69,7 +69,8 @@
         "steering": "HingeConstraint Servo between slider and knuckle",
         "spin": "HingeConstraint between knuckle/slider and wheel; rear motor, front free",
         "collision": "separate wheel collider; visual mesh welded to wheel body"
-      }
+      },
+      "runtime_mass_ref": "rig.json#/runtime_baseline/mass_by_corner/FL"
     },
     {
       "id": "FR",
@@ -119,7 +120,8 @@
         "steering": "HingeConstraint Servo between slider and knuckle",
         "spin": "HingeConstraint between knuckle/slider and wheel; rear motor, front free",
         "collision": "separate wheel collider; visual mesh welded to wheel body"
-      }
+      },
+      "runtime_mass_ref": "rig.json#/runtime_baseline/mass_by_corner/FR"
     },
     {
       "id": "RL",
@@ -157,7 +159,8 @@
         "steering": null,
         "spin": "HingeConstraint between knuckle/slider and wheel; rear motor, front free",
         "collision": "separate wheel collider; visual mesh welded to wheel body"
-      }
+      },
+      "runtime_mass_ref": "rig.json#/runtime_baseline/mass_by_corner/RL"
     },
     {
       "id": "RR",
@@ -195,7 +198,8 @@
         "steering": null,
         "spin": "HingeConstraint between knuckle/slider and wheel; rear motor, front free",
         "collision": "separate wheel collider; visual mesh welded to wheel body"
-      }
+      },
+      "runtime_mass_ref": "rig.json#/runtime_baseline/mass_by_corner/RR"
     }
   ],
   "moving_parts": [
@@ -244,7 +248,7 @@
       "parent": "DEF_Chassis",
       "pivot": [
         0,
-        2,
+        2.185,
         3
       ],
       "axis": [
@@ -299,12 +303,31 @@
       "status": "provisional; adjust to panel seams and validate actual opening direction"
     },
     {
-      "name": "Crown_Ornament",
+      "name": "Roof_Rack",
       "parent": "DEF_Chassis",
       "pivot": [
         0,
-        -0.25,
-        5.9
+        -0.1,
+        6.04
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "status": "detachable; crown child; remove entire subtree in undecorated variant"
+    },
+    {
+      "name": "Crown_Ornament",
+      "parent": "Roof_Rack",
+      "pivot": [
+        0,
+        -0.1,
+        6.14
       ],
       "axis": [
         0,
@@ -429,8 +452,13 @@
         0.65,
         8.4
       ],
-      "mass_target": 32,
-      "note": "adjust chassis density to measured sprung assembly mass after seats and fixed components; visual pieces massless, no collision"
+      "note": "Measure seats and all non-massless fixed sprung components; set chassis mass to residual, not 32 plus seats. Fail if residual <=0 or actual total differs.",
+      "mass_budget": {
+        "sprung_assembly_target": 32,
+        "allocation": "residual",
+        "formula": "32 - measured_mass_of_other_non_massless_sprung_parts",
+        "minimum_residual": 0.01
+      }
     },
     "wheel_collider": {
       "shape": "Cylinder",
@@ -455,7 +483,10 @@
         -0.25,
         0.25
       ],
-      "mass_target": 0.5
+      "mass_target_by_axle": {
+        "front": 0.25,
+        "rear": 0.5
+      }
     },
     "front_knuckle": {
       "size": [
@@ -465,7 +496,7 @@
       ],
       "collision": false,
       "mass_target": 0.25,
-      "note": "front slider remaining .25; rear slider .5"
+      "note": "front only; rear knuckle absent"
     },
     "springs": {
       "upper_anchor_offset_blender": [
@@ -486,7 +517,7 @@
       "damping": 434,
       "damping_ratio": 0.75,
       "target_static_preload": 0.15,
-      "formula": "for measured sprung corner mass m, k=m*g/0.15; c=2*0.75*sqrt(k*m). Set free length 1.15; verify actual static pose and recompute per corner under loaded cases.",
+      "formula": "Initial k=m*g/0.15, c=2*0.75*sqrt(k*m), free length=1.15; m=measured nominal sprung corner mass. Test fixed configuration across loads; any retune recorded and all cases rerun.",
       "max_force": 100000,
       "note": "spring limits off or aligned with slider; avoid conflicting limits; anchors on chassis and slider, not rotating wheel"
     },
@@ -514,7 +545,44 @@
       "ride_height_error_max": 0.05,
       "settle_seconds_max": 3,
       "collision_groups": "ignore self collisions among chassis/slider/knuckle/wheel of same vehicle using NoCollisionConstraint or equivalent; wheel collides with world; avoid globally disabling inter-vehicle collisions",
-      "note": "starting engineering targets, not measured tuning; use actual mass, gravity and tests; flag instability instead of claiming pass"
+      "note": "starting engineering targets, not measured tuning; use actual mass, gravity and tests; flag instability instead of claiming pass",
+      "mass_tolerance": 0.1,
+      "per_corner_mass_tolerance": 0.02,
+      "loaded_policy": "Measure each load case with fixed baseline spring settings first; tune once for intended load range and re-run every case; do not retune per case and claim one configuration passes all."
+    },
+    "mass_by_corner": {
+      "FL": {
+        "wheel": 1.5,
+        "slider": 0.25,
+        "knuckle": 0.25,
+        "total": 2
+      },
+      "FR": {
+        "wheel": 1.5,
+        "slider": 0.25,
+        "knuckle": 0.25,
+        "total": 2
+      },
+      "RL": {
+        "wheel": 1.5,
+        "slider": 0.5,
+        "knuckle": 0,
+        "total": 2
+      },
+      "RR": {
+        "wheel": 1.5,
+        "slider": 0.5,
+        "knuckle": 0,
+        "total": 2
+      }
     }
+  },
+  "schema_version": "2.0.0",
+  "compatibility": {
+    "previous_unversioned": "R003",
+    "breaking_changes": [
+      "runtime_baseline.slider.mass_target replaced by front/rear mass fields; chassis_collider.mass_target replaced by residual mass rule"
+    ],
+    "policy": "reject old rig parser unless migrated; never default missing masses to zero. Geometry aliases retained independently."
   }
 }
