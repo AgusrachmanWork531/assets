@@ -1,6 +1,6 @@
 {
   "asset_id": "vehicle_royal_blossom_001",
-  "revision": "B01-R004-candidate",
+  "revision": "B01-R005-candidate",
   "units": "target Roblox studs; 1 authoring unit per stud, calibrate import",
   "axes": {
     "blender": {
@@ -76,7 +76,7 @@
     "wheel": 0.02,
     "pivot": 0.01
   },
-  "status": "candidate R004; specification preflight only, not Blender/Studio tested",
+  "status": "candidate R005; specification only, mesh and runtime not tested",
   "interior": {
     "outer_cabin": {
       "x": [
@@ -385,7 +385,8 @@
       ],
       "top_z": 6.7,
       "parent": "Roof_Rack",
-      "description": "gold open crown with pink heart jewel, rounded tips; base at rack top Z=6.14, use pedestal contacting crossbars; no roof penetration"
+      "description": "gold open crown with pink heart jewel, rounded tips; base at rack top Z=6.14, use pedestal contacting crossbars; no roof penetration",
+      "name": "Crown_Ornament"
     },
     "bow": {
       "center": [
@@ -399,7 +400,8 @@
         0.4
       ],
       "parent": "Hood",
-      "description": "rose ribbon two rounded loops, knot and short tails"
+      "description": "rose ribbon two rounded loops, knot and short tails",
+      "name": "Ribbon_Hood"
     },
     "heart_caps": "pink heart in gold wheel centers",
     "roof_rack": {
@@ -432,7 +434,7 @@
         -0.1,
         6.14
       ],
-      "mount_note": "four short feet conform to actual roof surface at rail/crossbar intersections; keep entire rack within locked envelope; verify contact and hatch sweep. Rack rear limit Y=-.95.",
+      "mount_note": "Four named feet must contact actual roof locally. Foot lower ends may be trimmed to roof, never extend below rack bottom_z 5.94. Allowed intersection only per qa.contact_exceptions; if no contact possible within envelope, FAIL and propose revision. Other rack geometry cannot penetrate roof. Verify actual hatch sweep.",
       "crown_support": {
         "center": [
           0,
@@ -446,7 +448,93 @@
         ],
         "top_z": 6.14,
         "note": "central gold platform spans both crossbars; part of detachable rack"
-      }
+      },
+      "feet": [
+        {
+          "name": "Rack_Foot_FL",
+          "parent": "Roof_Rack",
+          "center_xy": [
+            -1.03,
+            0.45
+          ],
+          "footprint_xy": [
+            0.14,
+            0.14
+          ],
+          "z_min": 5.94,
+          "z_max": 6.04
+        },
+        {
+          "name": "Rack_Foot_FR",
+          "parent": "Roof_Rack",
+          "center_xy": [
+            1.03,
+            0.45
+          ],
+          "footprint_xy": [
+            0.14,
+            0.14
+          ],
+          "z_min": 5.94,
+          "z_max": 6.04
+        },
+        {
+          "name": "Rack_Foot_RL",
+          "parent": "Roof_Rack",
+          "center_xy": [
+            -1.03,
+            -0.65
+          ],
+          "footprint_xy": [
+            0.14,
+            0.14
+          ],
+          "z_min": 5.94,
+          "z_max": 6.04
+        },
+        {
+          "name": "Rack_Foot_RR",
+          "parent": "Roof_Rack",
+          "center_xy": [
+            1.03,
+            -0.65
+          ],
+          "footprint_xy": [
+            0.14,
+            0.14
+          ],
+          "z_min": 5.94,
+          "z_max": 6.04
+        }
+      ]
+    },
+    "heart_caps_group": {
+      "name": "Heart_WheelCaps",
+      "type": "COLLECTION",
+      "members": [
+        {
+          "name": "Heart_WheelCap_FL",
+          "parent": "Wheel_FL",
+          "object_type": "MESH"
+        },
+        {
+          "name": "Heart_WheelCap_FR",
+          "parent": "Wheel_FR",
+          "object_type": "MESH"
+        },
+        {
+          "name": "Heart_WheelCap_RL",
+          "parent": "Wheel_RL",
+          "object_type": "MESH"
+        },
+        {
+          "name": "Heart_WheelCap_RR",
+          "parent": "Wheel_RR",
+          "object_type": "MESH"
+        }
+      ],
+      "description": "pink heart in gold wheel centers",
+      "note": "Collection is a logical grouping only, not a transform parent. Each cap is rigidly parented to its own wheel; never join across wheels."
     }
   },
   "qa": {
@@ -456,8 +544,7 @@
       "exclude": [
         "Roof_Rack",
         "Crown_Ornament",
-        "Ribbon_Hood",
-        "other detachable ornament"
+        "Ribbon_Hood"
       ]
     },
     "decorated_height": {
@@ -478,32 +565,144 @@
       "exclude": "wheels and guides; measure lowest closed-pose non-wheel runtime collider or fixed exterior geometry, whichever is lower",
       "note": "Measure visual exterior and collision proxies separately; exclude wheel/guide descendants; do not skip missing geometry."
     },
-    "mechanical_sweep": "separate from static envelope; sample combined steering/suspension and panels; no unintended contact",
+    "mechanical_sweep": "Separate dynamic bounds; sample actual evaluated steering/suspension/panel sweeps. Reject unintended contacts; roof rack contact permitted only by explicit named qa.contact_exceptions. Intended hinge/mount contacts must be separately identified and measured; no global collision exemption.",
     "measurement_sets": {
-      "body": "all fixed and standard moving mesh parts in closed neutral pose including heart wheel caps; exclude named detachable decoration assemblies and all their descendants",
-      "decorated": "body plus Roof_Rack, Crown_Ornament, Ribbon_Hood; assert required names exist before measuring",
+      "body": "All fixed and standard moving meshes including all four caps; exclude only exact detachable object roots listed in qa.body_height.exclude and their descendants. Deduplicate object identity.",
+      "decorated": "Body plus named detachable roots and descendants; validate registry first and require nonempty meshes.",
       "decorated_required": [
         "Roof_Rack",
         "Crown_Ornament",
         "Ribbon_Hood",
         "Heart_WheelCaps"
-      ]
+      ],
+      "exclude_mode": "exact_object_names_and_descendants",
+      "required_resolution": "Resolve each decorated_required ID via decoration_registry; require actual nonempty MESH objects, exact names, correct parent bindings, and collection membership. For Heart_WheelCaps require all four individual meshes, never a single rigid cross-wheel mesh. Reject missing, wrong type, duplicate name/suffix (.001), and unexpected detachable assembly names. Measure evaluated mesh vertices; never count empty placeholders."
     },
     "panel_gap": {
       "target": 0.035,
       "tolerance": 0.005,
       "scope": "closed cowl/hood and roof/hatch seam plus door perimeter; finished mesh, not just datum",
-      "dynamic": "sweep actual meshes including ornaments and mirrors, exclude only intended hinge/mount contacts"
+      "dynamic": "Sweep actual meshes including ornaments and mirrors; apply only explicitly bounded rack-foot exceptions; identify intended hinge contacts separately."
     },
-    "spring_note": "Rig baseline uses equal nominal sprung corner loads for initial values only; real weight distribution measured in Studio."
+    "spring_note": "Rig baseline uses equal nominal sprung corner loads for initial values only; real weight distribution measured in Studio.",
+    "contact_exceptions": [
+      {
+        "id": "CONTACT_Rack_Foot_FL",
+        "object_a": "Rack_Foot_FL",
+        "object_b": "Roof",
+        "max_penetration_studs": 0.06,
+        "zone": {
+          "coordinate_frame": "vehicle root Blender neutral coordinates",
+          "center_xy": [
+            -1.03,
+            0.45
+          ],
+          "footprint_xy": [
+            0.14,
+            0.14
+          ],
+          "z_min": 5.94,
+          "z_max": 6
+        },
+        "penetration_direction": [
+          0,
+          0,
+          1
+        ],
+        "requires_contact": true,
+        "allowed_pose": "all poses, rack and roof fixed to chassis",
+        "rule": "Allow only foot/roof surface intersection contained inside this zone and vertical penetration <= 0.06; measure evaluated actual meshes. No whole-rack or other-pair exemption. If depth/zone cannot be established mark NOT_TESTED, not PASS."
+      },
+      {
+        "id": "CONTACT_Rack_Foot_FR",
+        "object_a": "Rack_Foot_FR",
+        "object_b": "Roof",
+        "max_penetration_studs": 0.06,
+        "zone": {
+          "coordinate_frame": "vehicle root Blender neutral coordinates",
+          "center_xy": [
+            1.03,
+            0.45
+          ],
+          "footprint_xy": [
+            0.14,
+            0.14
+          ],
+          "z_min": 5.94,
+          "z_max": 6
+        },
+        "penetration_direction": [
+          0,
+          0,
+          1
+        ],
+        "requires_contact": true,
+        "allowed_pose": "all poses, rack and roof fixed to chassis",
+        "rule": "Allow only foot/roof surface intersection contained inside this zone and vertical penetration <= 0.06; measure evaluated actual meshes. No whole-rack or other-pair exemption. If depth/zone cannot be established mark NOT_TESTED, not PASS."
+      },
+      {
+        "id": "CONTACT_Rack_Foot_RL",
+        "object_a": "Rack_Foot_RL",
+        "object_b": "Roof",
+        "max_penetration_studs": 0.06,
+        "zone": {
+          "coordinate_frame": "vehicle root Blender neutral coordinates",
+          "center_xy": [
+            -1.03,
+            -0.65
+          ],
+          "footprint_xy": [
+            0.14,
+            0.14
+          ],
+          "z_min": 5.94,
+          "z_max": 6
+        },
+        "penetration_direction": [
+          0,
+          0,
+          1
+        ],
+        "requires_contact": true,
+        "allowed_pose": "all poses, rack and roof fixed to chassis",
+        "rule": "Allow only foot/roof surface intersection contained inside this zone and vertical penetration <= 0.06; measure evaluated actual meshes. No whole-rack or other-pair exemption. If depth/zone cannot be established mark NOT_TESTED, not PASS."
+      },
+      {
+        "id": "CONTACT_Rack_Foot_RR",
+        "object_a": "Rack_Foot_RR",
+        "object_b": "Roof",
+        "max_penetration_studs": 0.06,
+        "zone": {
+          "coordinate_frame": "vehicle root Blender neutral coordinates",
+          "center_xy": [
+            1.03,
+            -0.65
+          ],
+          "footprint_xy": [
+            0.14,
+            0.14
+          ],
+          "z_min": 5.94,
+          "z_max": 6
+        },
+        "penetration_direction": [
+          0,
+          0,
+          1
+        ],
+        "requires_contact": true,
+        "allowed_pose": "all poses, rack and roof fixed to chassis",
+        "rule": "Allow only foot/roof surface intersection contained inside this zone and vertical penetration <= 0.06; measure evaluated actual meshes. No whole-rack or other-pair exemption. If depth/zone cannot be established mark NOT_TESTED, not PASS."
+      }
+    ]
   },
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "compatibility": {
     "legacy_dimension_aliases": {
       "height": "body_height",
       "ornament_max_height": "overall_max_height"
     },
-    "policy": "Aliases MUST equal canonical fields. Require both and fail on missing/mismatch. R002 dimension readers remain compatible; R003 rig mass consumers must migrate to explicit axle-specific fields; fail on unsupported schema major/minor."
+    "policy": "Legacy height aliases remain required. Geometry schema 1.2.0 adds typed decoration registry and contact exceptions; migrate R004 QA to resolve logical group Heart_WheelCaps as a collection and four independently parented meshes. Rig schema 2.0.0 unchanged; reject unsupported versions; no silent defaults."
   },
   "visual_features": {
     "reference_priority": [
@@ -551,6 +750,72 @@
       "Crown_Ornament",
       "Ribbon_Hood"
     ],
-    "concept_policy": "Rack and grille slats are intentional features. Other image discrepancies are non-authoritative; two doors and dimensions remain locked."
+    "concept_policy": "Rack and grille slats are intentional features. Other image discrepancies are non-authoritative; two doors and dimensions remain locked.",
+    "decoration_registry": [
+      {
+        "name": "Roof_Rack",
+        "type": "MESH",
+        "parent": "DEF_Chassis",
+        "detachable": true,
+        "required_in": [
+          "decorated_LOD0"
+        ],
+        "required_mesh_children": [
+          "Rack_Foot_FL",
+          "Rack_Foot_FR",
+          "Rack_Foot_RL",
+          "Rack_Foot_RR"
+        ]
+      },
+      {
+        "name": "Crown_Ornament",
+        "type": "MESH",
+        "parent": "Roof_Rack",
+        "detachable": true,
+        "required_in": [
+          "decorated_LOD0"
+        ]
+      },
+      {
+        "name": "Ribbon_Hood",
+        "type": "MESH",
+        "parent": "Hood",
+        "detachable": true,
+        "required_in": [
+          "decorated_LOD0"
+        ]
+      },
+      {
+        "name": "Heart_WheelCaps",
+        "type": "COLLECTION",
+        "detachable": false,
+        "required_in": [
+          "decorated_LOD0",
+          "undecorated_LOD0"
+        ],
+        "members": [
+          {
+            "name": "Heart_WheelCap_FL",
+            "parent": "Wheel_FL",
+            "object_type": "MESH"
+          },
+          {
+            "name": "Heart_WheelCap_FR",
+            "parent": "Wheel_FR",
+            "object_type": "MESH"
+          },
+          {
+            "name": "Heart_WheelCap_RL",
+            "parent": "Wheel_RL",
+            "object_type": "MESH"
+          },
+          {
+            "name": "Heart_WheelCap_RR",
+            "parent": "Wheel_RR",
+            "object_type": "MESH"
+          }
+        ]
+      }
+    ]
   }
 }

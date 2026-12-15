@@ -1,6 +1,6 @@
 {
   "asset_id": "vehicle_royal_blossom_001",
-  "coordinate_revision": "B01-R004-candidate",
+  "coordinate_revision": "B01-R005-candidate",
   "rig_type": "rigid mechanical; Blender preview and Roblox physics separate",
   "root": {
     "name": "CTRL_Root",

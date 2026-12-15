@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R004 specification-only preflight. No bpy or external packages required.
+"""R005 specification-only preflight. No bpy or external packages required.
 Exit nonzero on missing/mismatched fields. Does not validate actual mesh or physics.
 """
 import json, math, sys
@@ -15,7 +15,7 @@ def validate(g,r):
     def check(ok,msg):
         if not ok: errors.append(msg)
     try:
-        check(g["schema_version"]=="1.1.0","unsupported geometry schema")
+        check(g["schema_version"]=="1.2.0","unsupported geometry schema")
         check(r["schema_version"]=="2.0.0","unsupported rig schema; migrate R003 mass reader")
         check(g["asset_id"]==r["asset_id"] and g["revision"]==r["coordinate_revision"],"asset/revision mismatch")
         d=g["dimensions"]; q=g["qa"]; p=g["panels"]; i=g["interior"]; o=g["ornaments"]; b=r["runtime_baseline"]
@@ -49,6 +49,34 @@ def validate(g,r):
         check(near(crown["center"][2]+crown["size"][2]/2,crown["top_z"]) and crown["top_z"]<=d["overall_max_height"],"crown height")
         check(near(rack["center"][2]+rack["size"][2]/2,rack["top_z"]),"rack top datum")
         check("Roof_Rack" in q["body_height"]["exclude"] and "Roof_Rack" in q["measurement_sets"]["decorated_required"],"rack measurement set")
+        # Typed decoration naming and locally bounded rack contact contract.
+        expected_roots={"Roof_Rack","Crown_Ornament","Ribbon_Hood"}
+        expected_ids=expected_roots|{"Heart_WheelCaps"}
+        reg={item["name"]:item for item in g["visual_features"]["decoration_registry"]}
+        check(len(g["visual_features"]["decoration_registry"])==4 and set(reg)==expected_ids,"decoration registry IDs")
+        check(set(q["measurement_sets"]["decorated_required"])==set(g["visual_features"]["decorated_required"])==expected_ids,"decorated required IDs")
+        check(o["crown"]["name"]=="Crown_Ornament" and o["bow"]["name"]=="Ribbon_Hood" and o["roof_rack"]["name"]=="Roof_Rack","canonical ornament names")
+        check(len(q["body_height"]["exclude"])==3 and set(q["body_height"]["exclude"])==expected_roots and set(g["visual_features"]["undecorated_excludes"])==expected_roots,"exact body exclusions")
+        check(q["measurement_sets"]["exclude_mode"]=="exact_object_names_and_descendants","body exclusion mode")
+        for name in expected_roots:
+            check(reg[name]["type"]=="MESH" and reg[name]["detachable"] is True and reg[name]["parent"]==mp[name]["parent"],"decoration type/parent: "+name)
+        caps=o["heart_caps_group"]
+        check(caps["name"]=="Heart_WheelCaps" and caps["type"]==reg["Heart_WheelCaps"]["type"]=="COLLECTION" and reg["Heart_WheelCaps"]["detachable"] is False,"cap collection type")
+        check(caps["members"]==reg["Heart_WheelCaps"]["members"],"cap group registry mismatch")
+        expected_caps={"Heart_WheelCap_"+w["id"]:w["spin"]["name"] for w in r["wheels"]}
+        check(len(caps["members"])==4 and {v["name"]:v["parent"] for v in caps["members"]}==expected_caps and all(v["object_type"]=="MESH" for v in caps["members"]),"cap mesh names or wheel parents")
+        feet=rack["feet"]; foot_names={"Rack_Foot_"+id for id in ("FL","FR","RL","RR")}
+        check(len(feet)==4 and {v["name"] for v in feet}==foot_names and set(reg["Roof_Rack"]["required_mesh_children"])==foot_names,"rack foot registry")
+        contacts=q["contact_exceptions"]
+        check(len(contacts)==4 and {v["object_a"] for v in contacts}==foot_names,"contact exception IDs")
+        foot_map={v["name"]:v for v in feet}
+        for contact in contacts:
+            v=foot_map[contact["object_a"]]; zone=contact["zone"]
+            check(contact["object_b"]=="Roof" and v["parent"]=="Roof_Rack" and contact["requires_contact"] is True,"contact pair: "+v["name"])
+            check(near(contact["max_penetration_studs"],.06) and contact["penetration_direction"]==[0,0,1],"contact limit: "+v["name"])
+            check(zone["center_xy"]==v["center_xy"] and zone["footprint_xy"]==v["footprint_xy"]==[.14,.14],"contact XY zone: "+v["name"])
+            check(zone["coordinate_frame"]=="vehicle root Blender neutral coordinates" and near(zone["z_min"],rack["bottom_z"]) and near(zone["z_max"],d["body_height"]) and near(zone["z_max"]-zone["z_min"],.06),"contact Z zone: "+v["name"])
+            check(near(v["z_min"],rack["bottom_z"]) and v["z_max"]<=rack["top_z"] and v["z_max"]>=zone["z_max"],"foot envelope: "+v["name"])
         grille=g["visual_features"]["grille"]
         check(len(grille["slat_vertical_centers"])==grille["slat_count"]==3 and grille["center"][1]+grille["size"][1]/2<=d["length"]/2,"grille datum")
         check("mass_target" not in b["slider"] and "mass_target" not in b["chassis_collider"],"ambiguous old mass fields")
