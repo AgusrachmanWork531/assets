@@ -1,6 +1,6 @@
 {
   "asset_id": "vehicle_royal_blossom_001",
-  "revision": "B01-R002-candidate",
+  "revision": "B01-R003-candidate",
   "units": "target Roblox studs; 1 authoring unit per stud, calibrate import",
   "axes": {
     "blender": {
@@ -23,13 +23,14 @@
   "dimensions": {
     "length": 11,
     "width": 6,
-    "height": 6,
-    "ornament_max_height": 6.8,
     "wheelbase": 6.6,
     "track": 4.6,
     "wheel_diameter": 2.3,
     "tire_width": 0.9,
-    "ground_clearance": 0.65
+    "ground_clearance": 0.65,
+    "body_height": 6,
+    "overall_max_height": 6.8,
+    "measurement_pose": "neutral steering, nominal ride, all panels closed; body includes wheels, mirrors and fixed trim, excludes detachable ornaments; overall includes installed ornaments"
   },
   "wheel_centers": {
     "FL": [
@@ -73,5 +74,296 @@
     "wheel": 0.02,
     "pivot": 0.01
   },
-  "status": "candidate; avatar and runtime calibration not tested"
+  "status": "candidate R003; numerical specification only, not Blender/Studio tested",
+  "interior": {
+    "outer_cabin": {
+      "x": [
+        -2.35,
+        2.35
+      ],
+      "y": [
+        -3.3,
+        2.15
+      ],
+      "z": [
+        1.45,
+        6
+      ]
+    },
+    "floor_top_z": 1.45,
+    "seat_surface_z": 2.05,
+    "roof_underside_center_z": 5.7,
+    "minimum_roof_underside_over_seats_z": 5.5,
+    "seat_top_centers": [
+      [
+        -1.15,
+        -0.15,
+        2.05
+      ],
+      [
+        1.15,
+        -0.15,
+        2.05
+      ]
+    ],
+    "seat_cushion_size": [
+      1.75,
+      1.6,
+      0.25
+    ],
+    "seat_back_top_z": 4.1,
+    "seat_top_to_roof_minimum": 3.45,
+    "minimum_head_clearance": 0.15,
+    "minimum_occupant_gap": 0.1,
+    "footwell": {
+      "x": [
+        -2.15,
+        2.15
+      ],
+      "y": [
+        0.65,
+        2
+      ],
+      "z": [
+        1.45,
+        2.65
+      ]
+    },
+    "dashboard": {
+      "y": [
+        1.6,
+        2.15
+      ],
+      "z": [
+        2.65,
+        3.45
+      ]
+    },
+    "status": "candidate; validate actual seated representative R15 avatars and seat placement; no claim of fit"
+  },
+  "panels": {
+    "gap": 0.035,
+    "thickness": 0.1,
+    "door": {
+      "left_hinge_line": [
+        [
+          -2.65,
+          1.55,
+          1.75
+        ],
+        [
+          -2.65,
+          1.55,
+          3.75
+        ]
+      ],
+      "right_hinge_line": [
+        [
+          2.65,
+          1.55,
+          1.75
+        ],
+        [
+          2.65,
+          1.55,
+          3.75
+        ]
+      ],
+      "side_outline_yz": [
+        [
+          1.55,
+          1.55
+        ],
+        [
+          -1.65,
+          1.55
+        ],
+        [
+          -1.65,
+          4.55
+        ],
+        [
+          -1.25,
+          4.85
+        ],
+        [
+          1.05,
+          4.85
+        ],
+        [
+          1.55,
+          3.75
+        ]
+      ],
+      "note": "side outline projected YZ, follow curved shell while hinge line stays fixed; door glass upper frame follows door"
+    },
+    "hood": {
+      "hinge_line": [
+        [
+          -1.8,
+          2,
+          3
+        ],
+        [
+          1.8,
+          2,
+          3
+        ]
+      ],
+      "outline_xy": [
+        [
+          -1.8,
+          2
+        ],
+        [
+          1.8,
+          2
+        ],
+        [
+          2.1,
+          3.8
+        ],
+        [
+          1.65,
+          5.05
+        ],
+        [
+          -1.65,
+          5.05
+        ],
+        [
+          -2.1,
+          3.8
+        ]
+      ],
+      "surface_z_range": [
+        2.6,
+        3.15
+      ]
+    },
+    "trunk": {
+      "hinge_line": [
+        [
+          -1.65,
+          -2.75,
+          5.45
+        ],
+        [
+          1.65,
+          -2.75,
+          5.45
+        ]
+      ],
+      "outline_yz": [
+        [
+          -2.75,
+          5.45
+        ],
+        [
+          -3.65,
+          4.65
+        ],
+        [
+          -5.05,
+          3.1
+        ],
+        [
+          -5.05,
+          2.75
+        ]
+      ],
+      "width_top": 3.3,
+      "width_bottom": 3.7,
+      "note": "rear hatch across X; use left/right mirrored edge curves; glass moves with hatch"
+    },
+    "status": "candidate manufacturing datums; no arbitrary pivot adjustment; clearance failures require revision"
+  },
+  "mirrors": {
+    "housing_centers": [
+      [
+        -2.79,
+        1.82,
+        3.65
+      ],
+      [
+        2.79,
+        1.82,
+        3.65
+      ]
+    ],
+    "housing_size": [
+      0.42,
+      0.48,
+      0.36
+    ],
+    "mount": "fixed A-pillar, rounded capsule/teardrop housing with rear-facing reflective insert",
+    "stem_size": [
+      0.16,
+      0.18,
+      0.14
+    ],
+    "outer_x": 3
+  },
+  "ornaments": {
+    "default_visual_variant": "decorated; crown and bow included in hero/LOD0, detachable",
+    "crown": {
+      "center": [
+        0,
+        -0.25,
+        6.3
+      ],
+      "size": [
+        1.1,
+        0.7,
+        0.8
+      ],
+      "top_z": 6.7,
+      "parent": "DEF_Chassis",
+      "description": "gold open crown with pink heart jewel and rounded tips, no sharp points; base follows roof"
+    },
+    "bow": {
+      "center": [
+        0,
+        3.45,
+        3.15
+      ],
+      "size": [
+        1.35,
+        0.65,
+        0.4
+      ],
+      "parent": "Hood",
+      "description": "rose ribbon two rounded loops, knot and short tails"
+    },
+    "heart_caps": "pink heart in gold wheel centers"
+  },
+  "qa": {
+    "body_height": {
+      "target": 6,
+      "tolerance": 0.05,
+      "exclude": [
+        "Crown_Ornament",
+        "Ribbon_Hood",
+        "other detachable ornament"
+      ]
+    },
+    "decorated_height": {
+      "max": 6.8,
+      "tolerance": 0,
+      "note": "hard ceiling at neutral pose; no minimum for undecorated variant"
+    },
+    "length_width": {
+      "target": [
+        11,
+        6
+      ],
+      "tolerance": 0.05
+    },
+    "clearance": {
+      "target": 0.65,
+      "tolerance": 0.05,
+      "exclude": "wheels and guides; measure lowest closed-pose non-wheel runtime collider or fixed exterior geometry, whichever is lower"
+    },
+    "mechanical_sweep": "separate from static envelope; sample combined steering/suspension and panels; no unintended contact"
+  }
 }

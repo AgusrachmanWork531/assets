@@ -1,6 +1,6 @@
 {
   "asset_id": "vehicle_royal_blossom_001",
-  "coordinate_revision": "B01-R002-candidate",
+  "coordinate_revision": "B01-R003-candidate",
   "rig_type": "rigid mechanical; Blender preview and Roblox physics separate",
   "root": {
     "name": "CTRL_Root",
@@ -216,7 +216,8 @@
         0,
         65
       ],
-      "status": "provisional; adjust to panel seams and validate actual opening direction"
+      "status": "candidate fixed datum, revision required if seam fails",
+      "seam_ref": "geometry_lock.json#/panels/door"
     },
     {
       "name": "Door_R",
@@ -235,7 +236,8 @@
         0,
         65
       ],
-      "status": "provisional; adjust to panel seams and validate actual opening direction"
+      "status": "candidate fixed datum, revision required if seam fails",
+      "seam_ref": "geometry_lock.json#/panels/door"
     },
     {
       "name": "Hood",
@@ -254,14 +256,15 @@
         0,
         55
       ],
-      "status": "provisional; adjust to panel seams and validate actual opening direction"
+      "status": "candidate fixed datum",
+      "seam_ref": "geometry_lock.json#/panels/hood"
     },
     {
       "name": "Trunk",
       "parent": "DEF_Chassis",
       "pivot": [
         0,
-        -3.45,
+        -2.75,
         5.45
       ],
       "axis": [
@@ -273,7 +276,8 @@
         0,
         70
       ],
-      "status": "provisional; adjust to panel seams and validate actual opening direction"
+      "status": "candidate fixed datum",
+      "seam_ref": "geometry_lock.json#/panels/trunk"
     },
     {
       "name": "Steering_Wheel",
@@ -295,12 +299,12 @@
       "status": "provisional; adjust to panel seams and validate actual opening direction"
     },
     {
-      "name": "Ornament",
+      "name": "Crown_Ornament",
       "parent": "DEF_Chassis",
       "pivot": [
         0,
-        0,
-        6
+        -0.25,
+        5.9
       ],
       "axis": [
         0,
@@ -311,7 +315,26 @@
         0,
         0
       ],
-      "status": "provisional; adjust to panel seams and validate actual opening direction"
+      "status": "detachable"
+    },
+    {
+      "name": "Ribbon_Hood",
+      "parent": "Hood",
+      "pivot": [
+        0,
+        3.45,
+        3.15
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "status": "rigid detachable; follows hood"
     }
   ],
   "attachments": [
@@ -322,7 +345,7 @@
         -0.15,
         2.05
       ],
-      "status": "provisional; verify with R15 avatars"
+      "status": "candidate seat TOP surface marker; seat part center offset down by half seat thickness; verify actual seated avatar"
     },
     {
       "name": "ATT_PassengerSeat",
@@ -331,7 +354,7 @@
         -0.15,
         2.05
       ],
-      "status": "provisional; verify with R15 avatars"
+      "status": "candidate seat TOP surface marker; seat part center offset down by half seat thickness; verify actual seated avatar"
     },
     {
       "name": "ATT_DriverExit",
@@ -379,5 +402,119 @@
     "trunk 0–70",
     "steering wheel ±180"
   ],
-  "note": "Blender object-local axes or bone roll must be explicitly aligned. Roblox hinge attachments use local X axis; transform to calibrated world direction. Avoid double-driving rigid parts."
+  "note": "Blender object-local axes or bone roll must be explicitly aligned. Roblox hinge attachments use local X axis; transform to calibrated world direction. Avoid double-driving rigid parts.",
+  "runtime_baseline": {
+    "units": "Roblox native mass units, studs, seconds; do not interpret as kg",
+    "gravity": 196.2,
+    "unladen_mass_target": 40,
+    "sprung_mass_target": 32,
+    "corner_unsprung_mass": 2,
+    "wheel_mass": 1.5,
+    "slider_and_knuckle_total_mass": 0.5,
+    "loaded_mass": "measure; seats and seated avatars alter sprung load",
+    "chassis_collider": {
+      "shape": "Block",
+      "center_blender": [
+        0,
+        0,
+        0.975
+      ],
+      "size_blender": [
+        2.4,
+        8.4,
+        0.65
+      ],
+      "size_roblox": [
+        2.4,
+        0.65,
+        8.4
+      ],
+      "mass_target": 32,
+      "note": "adjust chassis density to measured sprung assembly mass after seats and fixed components; visual pieces massless, no collision"
+    },
+    "wheel_collider": {
+      "shape": "Cylinder",
+      "size_roblox": [
+        0.9,
+        2.3,
+        2.3
+      ],
+      "axis": "local X",
+      "mass_target": 1.5,
+      "friction": 0.8,
+      "elasticity": 0
+    },
+    "slider": {
+      "size": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "collision": false,
+      "travel": [
+        -0.25,
+        0.25
+      ],
+      "mass_target": 0.5
+    },
+    "front_knuckle": {
+      "size": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "collision": false,
+      "mass_target": 0.25,
+      "note": "front slider remaining .25; rear slider .5"
+    },
+    "springs": {
+      "upper_anchor_offset_blender": [
+        0,
+        0,
+        1
+      ],
+      "lower_anchor_offset_blender": [
+        0,
+        0,
+        0
+      ],
+      "nominal_length": 1,
+      "free_length": 1.15,
+      "min_length": 0.75,
+      "max_length": 1.25,
+      "stiffness": 10464,
+      "damping": 434,
+      "damping_ratio": 0.75,
+      "target_static_preload": 0.15,
+      "formula": "for measured sprung corner mass m, k=m*g/0.15; c=2*0.75*sqrt(k*m). Set free length 1.15; verify actual static pose and recompute per corner under loaded cases.",
+      "max_force": 100000,
+      "note": "spring limits off or aligned with slider; avoid conflicting limits; anchors on chassis and slider, not rotating wheel"
+    },
+    "steering": {
+      "servo_max_torque": 10000,
+      "angular_speed": 3,
+      "target_degrees": [
+        -32,
+        32
+      ]
+    },
+    "drive": {
+      "rear_motor_max_torque": 4500,
+      "target_max_speed": 45,
+      "wheel_angular_velocity_rad_s": 39.13,
+      "reverse_rad_s": -13.04,
+      "brake_motor_max_torque": 6500
+    },
+    "tests": {
+      "loaded_cases": [
+        "empty",
+        "driver",
+        "driver+passenger"
+      ],
+      "ride_height_error_max": 0.05,
+      "settle_seconds_max": 3,
+      "collision_groups": "ignore self collisions among chassis/slider/knuckle/wheel of same vehicle using NoCollisionConstraint or equivalent; wheel collides with world; avoid globally disabling inter-vehicle collisions",
+      "note": "starting engineering targets, not measured tuning; use actual mass, gravity and tests; flag instability instead of claiming pass"
+    }
+  }
 }
